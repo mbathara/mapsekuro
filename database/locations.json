@@ -1,0 +1,26 @@
+[
+    {
+        "id": 1,
+        "name": "Kantor Desa Sekuro",
+        "description": "Pusat pelayanan administrasi dan pemerintahan Desa Sekuro.",
+        "lat": -6.5041,
+        "lng": 110.6865,
+        "category": "Government"
+    },
+    {
+        "id": 2,
+        "name": "Pantai Blebak",
+        "description": "Destinasi wisata pantai yang populer di Desa Sekuro dengan pasir putih dan air tenang.",
+        "lat": -6.5022,
+        "lng": 110.6709,
+        "category": "Tourism"
+    },
+    {
+        "id": 3,
+        "name": "Masjid Jami' Sekuro",
+        "description": "Masjid utama di Desa Sekuro sebagai pusat kegiatan ibadah masyarakat.",
+        "lat": -6.5050,
+        "lng": 110.6890,
+        "category": "Religious"
+    }
+]

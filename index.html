@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <!-- FontAwesome 6 for Markers -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+    <title>Maps Sekuro - Eksplorasi Sejarah dan Peta Desa</title>
+    <meta name="description" content="Website interaktif Maps Sekuro untuk menjelajahi sejarah dan peta desa Sekuro.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap"
+        rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+</head>
+
+<body>
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo">
+                <a href="#hero">Maps Sekuro</a>
+            </div>
+            <nav class="nav-menu" id="nav-menu">
+                <ul>
+                    <li class="active"><a href="#hero">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#maps">Maps</a></li>
+                    <li><a href="#contact">Contact us</a></li>
+                </ul>
+            </nav>
+            <button class="hamburger" id="hamburger">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" id="hero">
+            <div class="hero-container">
+                <div class="hero-content">
+                    <h1>Selamat Datang di Maps Sekuro</h1>
+                    <p>Maps Sekuro adalah website interaktif yang menyediakan informasi sejarah dan peta desa Sekuro.
+                    </p>
+                </div>
+                <!-- Sofa image removed per request -->
+                <div class="hero-decoration">
+                    <div class="dots-pattern"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="about-section">
+            <div class="container">
+                <div class="about-grid">
+                    <div class="about-content">
+                        <h2>Tentang Maps Sekuro</h2>
+                        <p>Maps Sekuro merupakan platform digital yang dirancang untuk memperkenalkan kekayaan sejarah,
+                            budaya, dan letak geografis Desa Sekuro. Melalui pendekatan interaktif, kami berharap
+                            pengunjung dapat menjelajahi setiap sudut desa dengan mudah.</p>
+                        <p>Visi kami adalah menjadi sumber informasi terpercaya bagi warga lokal maupun wisatawan yang
+                            ingin mengenal lebih dalam tentang warisan dan potensi yang dimiliki oleh Desa Sekuro.</p>
+                    </div>
+                    <div class="about-features">
+                        <div class="feature-card full-width">
+                            <i data-lucide="history"></i>
+                            <h3>Sejarah Desa Sekuro</h3>
+                            <p>Desa Sekuro di Jepara memiliki sejarah yang berkaitan erat dengan perjuangan <strong>Ki
+                                    Honggo Pati</strong>, seorang senopati Mataram. Nama "Sekuro" diyakini berasal dari
+                                peristiwa syukuran (tasyakuran) atas kemenangan melawan kompeni Belanda di wilayah utara
+                                Jepara.</p>
+                            <p>Dalam kisah lokal, Ki Honggo Pati dibantu oleh ulama <strong>Ki Agung Alim</strong> untuk
+                                mengadakan syukuran tersebut. Sejak saat itu, wilayah ini dikenal sebagai tempat
+                                berkumpulnya masyarakat untuk mensyukuri berkah dan hasil bumi, yang kemudian berkembang
+                                menjadi pusat pemukiman yang asri dan makmur.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Maps Section -->
+        <section id="maps" class="placeholder-section">
+            <div class="container">
+                <h2>Maps Desa</h2>
+                <div id="map-container"></div>
+            </div>
+        </section>
+
+        <!-- CRUD Section -->
+        <section id="manage-locations" class="crud-section">
+            <div class="container">
+                <h2>Kelola Lokasi</h2>
+                <div class="crud-grid">
+                    <!-- Form Tambah Lokasi -->
+                    <div class="crud-form-card">
+                        <h3>Tambah Lokasi Baru</h3>
+                        <form id="location-form">
+                            <input type="hidden" id="location-id">
+                            <div class="form-group">
+                                <label for="name">Nama Lokasi</label>
+                                <input type="text" id="name" placeholder="Contoh: Balai Desa" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="category">Kategori</label>
+                                <select id="category" required>
+                                    <option value="Government">Pemerintahan</option>
+                                    <option value="Tourism">Wisata</option>
+                                    <option value="Religious">Religius</option>
+                                    <option value="Education">Pendidikan</option>
+                                    <option value="Other">Lainnya</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="coords">Koordinat (Lat, Lng)</label>
+                                <input type="text" id="coords" placeholder="Contoh: -6.5056, 110.6844" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="description">Deskripsi</label>
+                                <textarea id="description" placeholder="Deskripsi singkat lokasi..." rows="3"
+                                    required></textarea>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn-primary" id="submit-btn">Simpan Lokasi</button>
+                                <button type="button" class="btn-secondary" id="cancel-btn"
+                                    style="display: none;">Batal</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Daftar Lokasi -->
+                    <div class="crud-list-card">
+                        <h3>Daftar Lokasi</h3>
+                        <div class="table-container">
+                            <table class="location-table">
+                                <thead>
+                                    <tr>
+                                        <th>Nama</th>
+                                        <th>Kategori</th>
+                                        <th>Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="location-list">
+                                    <!-- Lokasi akan muncul di sini via JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="placeholder-section">
+            <div class="container">
+                <h2>Contact Us</h2>
+                <p>Hubungi kami untuk informasi lebih lanjut mengenai Desa Sekuro.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2025 Maps Sekuro. Seluruh Hak Cipta Dilindungi.</p>
+        </div>
+    </footer>
+
+    <button id="scroll-to-top" title="Kembali ke Atas">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <script>
+        lucide.createIcons();
+    </script>
+    <script src="main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,660 @@
+:root {
+    --primary-bg: #3b5d50;
+    --accent-yellow: #f9bf29;
+    --text-white: #ffffff;
+    --text-muted: rgba(255, 255, 255, 0.5);
+    --font-inter: 'Inter', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-inter);
+    background-color: var(--primary-bg);
+    color: var(--text-white);
+    line-height: 1.6;
+}
+
+.main-header {
+    padding: 2rem 0;
+    background-color: var(--primary-bg);
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 2rem;
+}
+
+.logo a {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text-white);
+    text-decoration: none;
+}
+
+.nav-menu ul {
+    list-style: none;
+    display: flex;
+    gap: 2.5rem;
+}
+
+.nav-menu li a {
+    color: var(--text-white);
+    text-decoration: none;
+    font-weight: 500;
+    opacity: 0.5;
+    transition: opacity 0.3s ease;
+    padding-bottom: 5px;
+    position: relative;
+}
+
+.nav-menu li.active a,
+.nav-menu li a:hover {
+    opacity: 1;
+}
+
+.nav-menu li.active a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background-color: var(--accent-yellow);
+}
+
+.header-icons {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.header-icons a {
+    color: var(--text-white);
+    text-decoration: none;
+}
+
+.hero {
+    padding: 6rem 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+}
+
+.hero-content {
+    max-width: 500px;
+    z-index: 2;
+}
+
+.hero-content h1 {
+    font-size: 3.5rem;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+}
+
+.hero-content p {
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 2.5rem;
+    font-size: 1.1rem;
+}
+
+.hero-btns {
+    display: flex;
+    gap: 1rem;
+}
+
+.btn {
+    padding: 0.8rem 2.2rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background-color: var(--accent-yellow);
+    color: #2f2f2f;
+}
+
+.btn-primary:hover {
+    background-color: #f7b71d;
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    color: var(--text-white);
+}
+
+.btn-outline:hover {
+    border-color: #fff;
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Decoration Pattern (simplified dots) */
+.hero-decoration {
+    position: absolute;
+    right: 5%;
+    top: 20%;
+    z-index: 1;
+}
+
+.dots-pattern {
+    width: 200px;
+    height: 200px;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.1) 2px, transparent 2px);
+    background-size: 20px 20px;
+}
+
+/* Common Section Styles */
+section {
+    padding: 100px 0;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.hero {
+    padding: 6rem 0;
+    position: relative;
+    overflow: hidden;
+}
+
+/* About Section */
+.about-section {
+    background-color: #f8f9fa;
+    color: #2f2f2f;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.about-content h2 {
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+    color: var(--primary-bg);
+}
+
+.about-content p {
+    margin-bottom: 1.5rem;
+    font-size: 1.1rem;
+    color: #555;
+}
+
+.about-features {
+    display: grid;
+    gap: 2rem;
+}
+
+.feature-card {
+    background: #fff;
+    padding: 2.5rem;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+.feature-card.full-width {
+    grid-column: 1 / -1;
+}
+
+.feature-card p {
+    margin-bottom: 1rem;
+    color: #555;
+}
+
+.feature-card i {
+    color: var(--primary-bg);
+    margin-bottom: 1rem;
+}
+
+.feature-card h3 {
+    margin-bottom: 1rem;
+}
+
+/* Placeholder Sections */
+.placeholder-section {
+    text-align: center;
+}
+
+.placeholder-section h2 {
+    font-size: 2.5rem;
+    margin-bottom: 3rem;
+}
+
+#map-container {
+    width: 100%;
+    height: 600px;
+    background-color: #eee;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    z-index: 1;
+}
+
+/* CRUD Section Styles */
+.crud-section {
+    background-color: #f9f9f9;
+    padding: 80px 0;
+    color: #333;
+    /* Ensure text in this section is dark */
+}
+
+.crud-section h2 {
+    color: var(--primary-bg);
+    font-size: 2.5rem;
+    margin-bottom: 3rem;
+    text-align: center;
+}
+
+.crud-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.crud-form-card,
+.crud-list-card {
+    background: #ffffff !important;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    height: auto !important;
+    overflow: visible;
+    color: #333;
+    /* Dark text for cards */
+}
+
+.crud-form-card h3,
+.crud-list-card h3 {
+    margin-bottom: 20px;
+    color: var(--primary-bg);
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #333;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    color: #333;
+}
+
+.form-group.row {
+    display: flex;
+    gap: 15px;
+}
+
+.form-group.row .col {
+    flex: 1;
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 30px;
+    padding-bottom: 20px;
+}
+
+.btn-primary {
+    background-color: #2a453b !important;
+    color: #ffffff !important;
+    padding: 15px 30px;
+    border: none !important;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: all 0.3s;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2) !important;
+    display: block !important;
+}
+
+.btn-primary:hover {
+    background-color: #1e332b !important;
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background-color: #6c757d;
+    color: #fff;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.3s;
+}
+
+.location-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.location-table th,
+.location-table td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+    color: #333333;
+    /* Explicitly set text color */
+}
+
+.location-table th {
+    font-weight: 700;
+    color: #000000 !important;
+    border-bottom: 2px solid #ddd;
+    background: #f4f4f4;
+}
+
+.location-table td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+    color: #000000 !important;
+    font-weight: 500;
+}
+
+/* Category Marker Styles (Pin Design) */
+.custom-marker {
+    width: 40px !important;
+    height: 40px !important;
+    background: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    overflow: visible !important;
+}
+
+.marker-pin {
+    width: 32px;
+    height: 32px;
+    background: #ffffff;
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    position: absolute;
+    top: 0;
+    left: 4px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    z-index: 1;
+}
+
+.marker-pin::after {
+    content: '';
+    width: 24px;
+    height: 24px;
+    margin: 4px 0 0 4px;
+    background: #e6e6e6;
+    /* Fallback */
+    position: absolute;
+    border-radius: 50%;
+}
+
+.marker-inner {
+    width: 24px;
+    height: 24px;
+    background: #607D8B;
+    border-radius: 50%;
+    position: absolute;
+    top: 4px;
+    left: 8px;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+}
+
+.marker-inner i {
+    width: 14px;
+    height: 14px;
+}
+
+/* Category Colors for Inner Circle */
+.marker-government .marker-inner {
+    background-color: #455A64;
+}
+
+.marker-tourism .marker-inner {
+    background-color: #4CAF50;
+}
+
+.marker-religious .marker-inner {
+    background-color: #673AB7;
+}
+
+.marker-education .marker-inner {
+    background-color: #2196F3;
+}
+
+.marker-other .marker-inner {
+    background-color: #9E9E9E;
+}
+
+.custom-marker:hover {
+    transform: translateY(-5px) scale(1.1);
+    z-index: 1000 !important;
+}
+
+.btn-edit,
+.btn-delete {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.btn-edit {
+    background-color: #ffc107;
+    color: #000;
+}
+
+.btn-delete {
+    background-color: #dc3545;
+    color: #fff;
+}
+
+@media (max-width: 992px) {
+    .crud-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Override Leaflet default colors to fit better if needed */
+.leaflet-container {
+    font-family: var(--font-inter);
+}
+
+/* Hamburger Menu Styles */
+.hamburger {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--text-white);
+    cursor: pointer;
+    font-size: 1.5rem;
+    z-index: 1001;
+}
+
+@media (max-width: 992px) {
+
+    /* Tablet & Mobile common */
+    .hero-content h1 {
+        font-size: 2.8rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .main-header {
+        padding: 1.5rem 0;
+    }
+
+    .header-container {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        grid-template-rows: auto auto;
+        /* Explicit rows to prevent shifting */
+        align-items: center;
+        padding: 0 2rem;
+    }
+
+    .logo {
+        grid-row: 1;
+        grid-column: 1;
+    }
+
+    .hamburger {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        grid-row: 1;
+        grid-column: 2;
+        width: 40px;
+        /* Fixed size to prevent shifting */
+        height: 40px;
+        padding: 0;
+    }
+
+    .nav-menu {
+        grid-row: 2;
+        grid-column: 1 / span 2;
+        max-height: 0;
+        overflow: hidden;
+        background-color: transparent;
+        /* Changed to match header */
+        transition: max-height 0.4s ease-in-out;
+        z-index: 1000;
+        padding: 0;
+    }
+
+    .nav-menu.active {
+        max-height: 300px;
+        /* Reduced to fit the content */
+        padding-top: 1.5rem;
+    }
+
+    .nav-menu ul {
+        flex-direction: column;
+        gap: 1.5rem;
+        align-items: flex-start;
+        /* Align menu items under the logo */
+    }
+
+    .nav-menu li a {
+        font-size: 1.25rem;
+        opacity: 0.8;
+    }
+
+    .hero-container {
+        padding: 0 1.5rem;
+    }
+
+    .hero-content h1 {
+        font-size: 2.2rem;
+    }
+
+    .hero-btns {
+        flex-direction: column;
+    }
+
+    .btn {
+        text-align: center;
+        width: 100%;
+    }
+}
+
+.main-footer {
+    background-color: var(--primary-bg);
+    color: var(--text-white);
+    padding: 1rem 0;
+    /* Smaller padding */
+    text-align: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.main-footer p {
+    opacity: 0.8;
+    font-size: 0.8rem;
+    /* Smaller font */
+}
+
+/* Tombol Scroll ke Atas - Lebih Kecil & Lebih Bawah */
+#scroll-to-top {
+    position: fixed !important;
+    bottom: 20px !important;
+    /* Lowered from 30px */
+    right: 20px !important;
+    /* Moved closer to corner */
+    width: 38px;
+    /* Smaller from 45px */
+    height: 38px;
+    background-color: var(--accent-yellow) !important;
+    color: var(--primary-bg) !important;
+    border: 2px solid #ffffff !important;
+    border-radius: 50% !important;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    z-index: 99999 !important;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.4s ease;
+    transform: translateY(15px);
+}
+
+#scroll-to-top.show {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: translateY(0) !important;
+}
+
+#scroll-to-top:hover {
+    background-color: #e6ac00 !important;
+    transform: scale(1.1);
+}
